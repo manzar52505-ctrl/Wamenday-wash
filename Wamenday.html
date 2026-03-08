@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>International Women's Day | Dev Edition</title>
+    <style>
+        :root {
+            --purple: #8a2be2;
+            --dark-bg: #0d1117;
+            --terminal-header: #21262d;
+            --text-color: #c9d1d9;
+            --accent: #58a6ff;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Courier New', Courier, monospace;
+            color: var(--text-color);
+        }
+
+        /* The Terminal Window */
+        .terminal {
+            width: 90%;
+            max-width: 600px;
+            background: #161b22;
+            border-radius: 10px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5), 0 0 20px rgba(138, 43, 226, 0.2);
+            overflow: hidden;
+            border: 1px solid #30363d;
+            animation: fadeIn 1s ease-in;
+        }
+
+        .header {
+            background: var(--terminal-header);
+            padding: 10px 15px;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .dot { width: 12px; height: 12px; border-radius: 50%; }
+        .red { background: #ff5f56; }
+        .yellow { background: #ffbd2e; }
+        .green { background: #27c93f; }
+
+        .title {
+            margin-left: 10px;
+            font-size: 13px;
+            color: #8b949e;
+        }
+
+        .content {
+            padding: 25px;
+            min-height: 250px;
+            line-height: 1.6;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 8px;
+            height: 18px;
+            background: var(--purple);
+            margin-left: 5px;
+            animation: blink 0.8s infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        .btn-container {
+            text-align: center;
+            padding-bottom: 20px;
+        }
+
+        button {
+            background: transparent;
+            border: 2px solid var(--purple);
+            color: var(--purple);
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: bold;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        button:hover {
+            background: var(--purple);
+            color: white;
+            box-shadow: 0 0 15px var(--purple);
+        }
+
+        .highlight { color: var(--purple); font-weight: bold; }
+        .comment { color: #8b949e; font-style: italic; }
+        .string { color: #a5d6ff; }
+    </style>
+</head>
+<body>
+
+    <div class="terminal">
+        <div class="header">
+            <div class="dot red"></div>
+            <div class="dot yellow"></div>
+            <div class="dot green"></div>
+            <span class="title">bash — celebrate_women.py</span>
+        </div>
+        <div class="content" id="terminal-text">
+            <span class="comment"># Initializing Women's Day Script...</span><br>
+            <span class="comment"># Ready to execute.</span><br><br>
+            <div id="output">Click the button to run the tribute...</div>
+        </div>
+        <div class="btn-container">
+            <button onclick="runScript()">Run Script</button>
+        </div>
+    </div>
+
+    <script>
+        const message = `
+> sudo apt-get install respect equality
+[OK] Dependencies loaded.
+
+> python3 celebrate.py
+----------------------------------------
+HAPPY INTERNATIONAL WOMEN'S DAY!
+----------------------------------------
+To the programmers, the leaders, 
+and the innovators in our group:
+
+- Logic: Flawless
+- Impact: Global
+- Potential: float('inf')
+
+Keep debugging the world and 
+coding a better future. 💜
+----------------------------------------
+Status: Success.
+`;
+
+        let i = 0;
+        function runScript() {
+            const output = document.getElementById('output');
+            output.innerHTML = ""; // Clear initial text
+            document.querySelector('button').style.display = 'none'; // Hide button
+            
+            typeWriter();
+        }
+
+        function typeWriter() {
+            if (i < message.length) {
+                const char = message.charAt(i);
+                document.getElementById("output").innerHTML += char === '\n' ? '<br>' : char;
+                i++;
+                setTimeout(typeWriter, 25);
+            } else {
+                document.getElementById("output").innerHTML += '<span class="cursor"></span>';
+            }
+        }
+    </script>
+
+</body>
+</html>
